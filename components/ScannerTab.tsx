@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Html5Qrcode } from "html5-qrcode";
 import { CheckinResponse, formatTime } from "@/lib/client";
 
@@ -91,6 +92,8 @@ export default function ScannerTab({ onCheckIn }: Props) {
     setCameraError("");
     try {
       const { Html5Qrcode } = await import("html5-qrcode");
+      // Show the box first. The library needs its real width to size the video.
+      flushSync(() => setCameraOn(true));
       const scanner = new Html5Qrcode("qr-reader");
       scannerRef.current = scanner;
       await scanner.start(
@@ -109,9 +112,9 @@ export default function ScannerTab({ onCheckIn }: Props) {
           // No QR in this frame. Ignore.
         }
       );
-      setCameraOn(true);
     } catch (err) {
       scannerRef.current = null;
+      setCameraOn(false);
       const msg = err instanceof Error ? err.message : String(err);
       setCameraError(
         `Could not open the camera. Allow camera access in your browser (needs https or localhost). ${msg}`
