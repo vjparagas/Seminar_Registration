@@ -30,7 +30,7 @@ export default function Home() {
     <main className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <header className="flex items-center justify-between px-6 py-4">
         <span className="font-semibold text-slate-800">
-          Seminar Registration
+          RegIT
         </span>
         <Link
           href="/login"

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Seminar Registration",
+  title: "RegIT",
   description: "Register for the seminar and get your QR code ticket",
 };
 
